@@ -6,12 +6,14 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import mohamed.mgd.lazycolumn.ui.theme.LazyColumnTheme
+import mohamed.mgd.lazycolumn.ui.AnimateCustomList
+import mohamed.mgd.lazycolumn.ui.ShowCustomList
+import mohamed.mgd.lazycolumn.ui.ShowCustomListWithIndex
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,29 +21,26 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             LazyColumnTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
+                Scaffold(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .safeDrawingPadding()
+                ) { innerPadding ->
+                    /*   ShowCustomList(
+                           modifier = Modifier
+                               .padding(innerPadding)
+                       )
+                       ShowCustomListWithIndex(
+                           modifier = Modifier
+                               .padding(innerPadding)
+                       )*/
+                    AnimateCustomList(
+                        modifier = Modifier
+                            .padding(innerPadding)
                     )
+
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    LazyColumnTheme {
-        Greeting("Android")
     }
 }
